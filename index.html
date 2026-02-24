@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mynd - Memory Games</title>
+    <link rel="stylesheet" href="bulma.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="navbar has-background-primary" role="navigation">
+        <div class="navbar-brand">
+            <div class="navbar-item">
+                <h1 class="title is-4 has-text-light">Mynd</h1>
+            </div>
+        </div>
+        <div class="navbar-menu">
+            <div class="navbar-start">
+                <a href="#home" class="navbar-item has-text-light">Home</a>
+                <a href="#games" class="navbar-item has-text-light">Games</a>
+                <a href="#about" class="navbar-item has-text-light">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero is-medium has-background-light">
+        <div class="hero-body">
+            <div class="container has-text-centered">
+                <h1 class="title is-1">Welcome to Mynd</h1>
+                <p class="subtitle is-4">Test and Train Your Memory with Fun Games</p>
+                <a href="#games" class="button is-primary is-large">Start Playing</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="games" class="section">
+        <div class="container">
+            <h2 class="title has-text-centered mb-6">Choose Your Game</h2>
+
+            <div class="columns is-multiline">
+                <div class="column is-4-desktop is-6-tablet">
+                    <a href="#sequence-game" class="game-card card">
+                        <div class="card-image">
+                            <figure class="image is-square has-background-info">
+                                <div class="game-icon">🔴</div>
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <p class="title is-5">Sequence Memory</p>
+                            <p class="subtitle is-6">Remember and repeat the color sequences</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="column is-4-desktop is-6-tablet">
+                    <a href="#number-game" class="game-card card">
+                        <div class="card-image">
+                            <figure class="image is-square has-background-warning">
+                                <div class="game-icon">🔢</div>
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <p class="title is-5">Number Memory</p>
+                            <p class="subtitle is-6">Match pairs of numbers in a grid</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="column is-4-desktop is-6-tablet">
+                    <a href="#space-game" class="game-card card">
+                        <div class="card-image">
+                            <figure class="image is-square has-background-success">
+                                <div class="game-icon">🎨</div>
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <p class="title is-5">Space Memory</p>
+                            <p class="subtitle is-6">Find matching tiles in the grid</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="sequence-game" class="section has-background-light">
+        <div class="container">
+            <div class="level">
+                <div class="level-left">
+                    <h2 class="title">Sequence Memory</h2>
+                </div>
+                <div class="level-right">
+                    <a href="#games" class="button is-light">Back to Games</a>
+                </div>
+            </div>
+
+            <div class="columns">
+                <div class="column is-8">
+                    <div class="box">
+                        <div class="sequence-buttons">
+                            <button class="sequence-btn" id="red" data-color="red"></button>
+                            <button class="sequence-btn" id="green" data-color="green"></button>
+                            <button class="sequence-btn" id="blue" data-color="blue"></button>
+                            <button class="sequence-btn" id="yellow" data-color="yellow"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="column is-4">
+                    <div class="box">
+                        <p class="heading">Level</p>
+                        <p class="title" id="sequence-level">1</p>
+
+                        <p class="heading mt-4">Instructions</p>
+                        <p class="is-size-7">Watch the sequence and repeat it. Each level adds one more color to the
+                            sequence. The faster you go, the more points you earn!</p>
+
+                        <div class="mt-4">
+                            <button class="button is-primary is-fullwidth" id="sequence-start">Start Game</button>
+                            <button class="button is-danger is-fullwidth mt-2" id="sequence-reset"
+                                style="display:none;">Reset</button>
+                        </div>
+
+                        <p class="heading mt-4">Score</p>
+                        <p class="title" id="sequence-score">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="number-game" class="section">
+        <div class="container">
+            <div class="level">
+                <div class="level-left">
+                    <h2 class="title">Number Memory</h2>
+                </div>
+                <div class="level-right">
+                    <a href="#games" class="button is-light">Back to Games</a>
+                </div>
+            </div>
+
+            <div class="columns">
+                <div class="column is-8">
+                    <div class="box">
+                        <div id="number-memory-grid" class="memory-grid"></div>
+                    </div>
+                </div>
+
+                <div class="column is-4">
+                    <div class="box">
+                        <p class="heading">Difficulty</p>
+                        <div class="field is-grouped">
+                            <p class="control">
+                                <button class="button is-small" id="number-easy">Easy 3x3</button>
+                            </p>
+                            <p class="control">
+                                <button class="button is-small is-primary" id="number-medium">Medium 4x4</button>
+                            </p>
+                            <p class="control">
+                                <button class="button is-small" id="number-hard">Hard 5x5</button>
+                            </p>
+                        </div>
+
+                        <p class="heading mt-4">Instructions</p>
+                        <p class="is-size-7">Find all matching number pairs. Click on tiles to reveal the numbers.
+                            Remember the positions!</p>
+
+                        <div class="mt-4">
+                            <button class="button is-primary is-fullwidth" id="number-start">Start Game</button>
+                            <button class="button is-danger is-fullwidth mt-2" id="number-reset"
+                                style="display:none;">Reset</button>
+                        </div>
+
+                        <p class="heading mt-4">Stats</p>
+                        <p class="is-size-7"><strong>Moves:</strong> <span id="number-moves">0</span></p>
+                        <p class="is-size-7"><strong>Pairs Found:</strong> <span id="number-pairs">0</span></p>
+                        <p class="is-size-7"><strong>Time:</strong> <span id="number-time">0s</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="space-game" class="section has-background-light">
+        <div class="container">
+            <div class="level">
+                <div class="level-left">
+                    <h2 class="title">Space Memory</h2>
+                </div>
+                <div class="level-right">
+                    <a href="#games" class="button is-light">Back to Games</a>
+                </div>
+            </div>
+
+            <div class="columns">
+                <div class="column is-8">
+                    <div class="box">
+                        <div id="space-memory-grid" class="space-grid"></div>
+                    </div>
+                </div>
+
+                <div class="column is-4">
+                    <div class="box">
+                        <p class="heading">Level</p>
+                        <p class="title" id="space-level">1</p>
+
+                        <p class="heading mt-4">Instructions</p>
+                        <p class="is-size-7">Click on tiles to reveal the pattern. Watch where the colors appear, then
+                            click them again in the same order!</p>
+
+                        <div class="mt-4">
+                            <button class="button is-primary is-fullwidth" id="space-start">Start Game</button>
+                            <button class="button is-danger is-fullwidth mt-2" id="space-reset"
+                                style="display:none;">Reset</button>
+                        </div>
+
+                        <p class="heading mt-4">Score</p>
+                        <p class="title" id="space-score">0</p>
+                        <p class="is-size-7"><strong>Tiles Found:</strong> <span id="space-found">0</span> / <span
+                                id="space-total">0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="title has-text-centered">About Mynd</h2>
+            <div class="box">
+                <p class="mb-4">Mynd is a collection of memory games designed to challenge and improve your cognitive
+                    abilities. Each game focuses on different aspects of memory:</p>
+
+                <div class="columns mt-5">
+                    <div class="column">
+                        <p class="heading">Sequence Memory</p>
+                        <p>Tests your ability to remember and repeat increasingly complex color sequences. Great for
+                            improving working memory and pattern recognition.</p>
+                    </div>
+                    <div class="column">
+                        <p class="heading">Number Memory</p>
+                        <p>A classic matching game where you find pairs of numbers. Excellent for visual memory and
+                            concentration.</p>
+                    </div>
+                    <div class="column">
+                        <p class="heading">Space Memory</p>
+                        <p>Combines spatial and sequential memory. Remember the pattern and reproduce it by clicking
+                            tiles in order.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer has-background-primary">
+        <div class="content has-text-centered has-text-light">
+            <p><strong>Mynd</strong> - Train Your Memory, Expand Your Mind 🧠</p>
+            <p>© 2026 All rights reserved</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,249 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.game-card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.game-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 4rem;
+}
+
+.sequence-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.sequence-btn {
+  width: 100%;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 24px;
+  transition: all 0.1s;
+  position: relative;
+}
+
+#red {
+  background-color: #ff4757;
+}
+
+#red:hover {
+  background-color: #ff6b7a;
+}
+
+#red.active {
+  background-color: #ffdbde;
+  box-shadow: 0 0 20px #ff4757;
+  transform: scale(0.95);
+}
+
+#green {
+  background-color: #2ed573;
+}
+
+#green:hover {
+  background-color: #54e39f;
+}
+
+#green.active {
+  background-color: #a2b5aa;
+  box-shadow: 0 0 20px #2ed573;
+  transform: scale(0.95);
+}
+
+#blue {
+  background-color: #0066ff;
+}
+
+#blue:hover {
+  background-color: #3385ff;
+}
+
+#blue.active {
+  background-color: #a2b5aa;
+  box-shadow: 0 0 20px #0066ff;
+  transform: scale(0.95);
+}
+
+#yellow {
+  background-color: #ffa502;
+}
+
+#yellow:hover {
+  background-color: #ffb31f;
+}
+
+#yellow.active {
+  background-color: #a2b5aa;
+  box-shadow: 0 0 20px #ffa502;
+  transform: scale(0.95);
+}
+
+.memory-grid {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+}
+
+.memory-grid.grid-3x3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.memory-grid.grid-4x4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.memory-grid.grid-5x5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.memory-card {
+  aspect-ratio: 1;
+  border: 2px solid #dbdbdb;
+  border-radius: 8px;
+  background-color: #f5f5f5;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #3273dc;
+  transition: all 0.3s;
+  user-select: none;
+}
+
+.memory-card:hover {
+  background-color: #eeeeee;
+  transform: scale(1.05);
+}
+
+.memory-card.flipped {
+  background-color: #3273dc;
+  color: white;
+  border-color: #3273dc;
+}
+
+.memory-card.matched {
+  background-color: #48c774;
+  border-color: #48c774;
+  color: white;
+  cursor: not-allowed;
+}
+
+.memory-card.matched:hover {
+  transform: scale(1);
+}
+
+.space-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 20px;
+}
+
+.space-tile {
+  aspect-ratio: 1;
+  border: 2px solid #dbdbdb;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.space-tile:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.space-tile.active {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  box-shadow: 0 0 20px rgba(245, 87, 108, 0.5);
+}
+
+.space-tile.correct {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  cursor: not-allowed;
+}
+
+.space-tile.correct:hover {
+  transform: scale(1);
+}
+
+@media screen and (max-width: 768px) {
+  .sequence-buttons {
+    gap: 15px;
+  }
+
+  .space-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .memory-grid.grid-5x5 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pulse {
+  animation: pulse 0.3s ease-in-out;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

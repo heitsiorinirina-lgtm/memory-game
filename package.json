@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "bulma": "^1.0.4",
+    "sass": "^1.97.3"
+  },
+  "scripts": {
+    "build-bulma": "sass --load-path=node_modules bulma.scss bulma.css",
+    "build": "npm run build-bulma -- --watch"
+  }
+}
